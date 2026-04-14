@@ -8,7 +8,7 @@ app = typer.Typer()
 
 
 @app.command()
-def ask(query: str):
+def ask(query: str = typer.Argument(...)):
     print("[bold blue]Processing...[/bold blue]")
 
     cmd = generate_command(query)
@@ -16,14 +16,14 @@ def ask(query: str):
     print("\n[bold green]Suggested Command:[/bold green]")
     print(cmd)
 
+    
+    if cmd == "DANGEROUS_COMMAND" or not is_safe(cmd):
+        print("\n[bold red]High Risk Command Detected![/bold red]")
+        raise typer.Exit()
+
     explanation = explain_command(cmd)
     print("\n[bold yellow]Explanation:[/bold yellow]")
     print(explanation)
-
-    # Safety check
-    if cmd=="DANGEROUS_COMMAND" or not is_safe(cmd):
-        print("\n[bold red] Unsafe command detected! Blocked.[/bold red]")
-        raise typer.Exit()
 
     choice = input("\nExecute? (y/n/copy): ").lower()
 

@@ -1,0 +1,14 @@
+README.md
+cli.py
+config.py
+llm.py
+main.py
+safety.py
+setup.py
+utils.py
+prompttoshell.egg-info/PKG-INFO
+prompttoshell.egg-info/SOURCES.txt
+prompttoshell.egg-info/dependency_links.txt
+prompttoshell.egg-info/entry_points.txt
+prompttoshell.egg-info/requires.txt
+prompttoshell.egg-info/top_level.txt
