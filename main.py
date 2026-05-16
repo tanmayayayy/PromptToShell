@@ -6,7 +6,6 @@ from utils import execute_command
 
 app = typer.Typer()
 
-
 @app.command()
 def ask(query: str = typer.Argument(...)):
     print("[bold blue]Processing...[/bold blue]")
@@ -16,7 +15,6 @@ def ask(query: str = typer.Argument(...)):
     print("\n[bold green]Suggested Command:[/bold green]")
     print(cmd)
 
-    
     if cmd == "DANGEROUS_COMMAND" or not is_safe(cmd):
         print("\n[bold red]High Risk Command Detected![/bold red]")
         raise typer.Exit()
@@ -33,7 +31,6 @@ def ask(query: str = typer.Argument(...)):
         print("Copy manually:", cmd)
     else:
         print("Cancelled.")
-
 
 if __name__ == "__main__":
     app()

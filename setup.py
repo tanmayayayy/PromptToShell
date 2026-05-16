@@ -1,18 +1,19 @@
-from setuptools import setup
+from setuptools import setup, find_packages
 
 setup(
     name="prompttoshell",
-    version="0.1",
-    py_modules=["main", "llm", "safety", "utils", "cli","config"],
+    version="0.1.0",
+    packages=find_packages(),
+    py_modules=["main", "llm", "safety", "utils", "config"],
     install_requires=[
-        "typer",
+        "typer[all]",
         "rich",
-        "google-generativeai",
+        "google-genai",
         "python-dotenv"
     ],
     entry_points={
         "console_scripts": [
-            "ask=cli:app"
+            "prompttoshell=main:app"
         ],
     },
 )
